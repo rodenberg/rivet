@@ -66,8 +66,9 @@ go.work.sum
 # Editor/IDE
 .idea/
 .vscode/
-.iml
+*.iml
 .idea
 .cursor
 .claude
 .codex
+
