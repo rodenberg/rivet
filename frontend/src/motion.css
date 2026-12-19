@@ -1,0 +1,169 @@
+/*
+ * The motion of the interface: things that appear rise or pop in, buttons
+ * give under the click. Everything here waits for data-motion="full" on the
+ * document, which MotionStore sets from the setting and from the system.
+ * The ":root" of every selector outweighs the styles of the components.
+ */
+:root {
+  --duration-medium: 200ms;
+  --duration-slow: 320ms;
+  /* Starts fast and settles gently. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Overshoots a little, for what pops in. */
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+@keyframes motion-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-dialog {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+}
+
+@keyframes motion-view {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes motion-slide-from-end {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@keyframes motion-slide-from-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@keyframes motion-page {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes motion-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+@keyframes motion-toast {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+}
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Dialogs, the command palette and the settings. */
+:root[data-motion='full'] app-dialog-frame > .backdrop,
+:root[data-motion='full'] app-command-palette .backdrop {
+  animation: motion-fade var(--duration-medium) var(--ease-out-soft);
+}
+
+:root[data-motion='full'] app-dialog-frame > .panel,
+:root[data-motion='full'] app-command-palette .palette {
+  animation: motion-dialog var(--duration-slow) var(--ease-spring);
+}
+
+:root[data-motion='full'] app-settings-dialog .page {
+  animation: motion-page var(--duration-slow) var(--ease-out-soft);
+}
+
+/* Moving between tasks, settings pages and tabs of the side panel. */
+:root[data-motion='full'] app-task-view,
+:root[data-motion='full'] app-settings-dialog .body > *,
+:root[data-motion='full'] app-side-panel .content > *,
+:root[data-motion='full'] app-sidebar > .projects,
+:root[data-motion='full'] app-sidebar > app-project-filter-bar {
+  animation: motion-view var(--duration-slow) var(--ease-out-soft);
+}
+
+/* Panels that open beside or below the work. */
+:root[data-motion='full'] app-workspace-shell > .side {
+  animation: motion-slide-from-end var(--duration-slow) var(--ease-out-soft);
+}
+
+:root[data-motion='full'] app-workspace-shell > .scripts {
+  animation: motion-slide-from-bottom var(--duration-slow) var(--ease-out-soft);
+}
+
+/* Hovered and selected things change color smoothly, where their component
+   sets no transition of its own. */
+:root[data-motion='full']
+  :is(button, a, label, li, [role='option'], [role='menuitem'], [role='tab']) {
+  transition-property: background-color, border-color, color, box-shadow, opacity;
+  transition-duration: var(--duration-medium);
+  transition-timing-function: var(--ease-out-soft);
+}
+
+/* Messages at the bottom of the window. */
+:root[data-motion='full'] app-toast-stack .toast {
+  animation: motion-toast var(--duration-slow) var(--ease-spring);
+}
+
+/* Menus and lists that unfold. */
+:root[data-motion='full'] app-context-menu .menu,
+:root[data-motion='full'] app-select-menu .options,
+:root[data-motion='full'] app-combobox [role='listbox'],
+:root[data-motion='full'] app-chat-suggestions .list {
+  transform-origin: top center;
+  animation: motion-pop 180ms var(--ease-out-soft);
+}
+
+/* A task that shows up in the sidebar. */
+:root[data-motion='full'] app-task-list-item {
+  /* Its host is inline, where a transform does nothing: it fades in. */
+  animation: motion-fade var(--duration-slow) var(--ease-out-soft);
+}
+
+/* The message just sent, and the answer arriving. */
+:root[data-motion='full'] app-chat-message .bubble.sending,
+:root[data-motion='full'] app-chat-message:last-of-type .answer {
+  animation: motion-rise var(--duration-medium) var(--ease-out-soft);
+}
+
+/* Buttons give under the click. */
+:root[data-motion='full'] .button {
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast),
+    transform var(--duration-fast) var(--ease-out-soft);
+}
+
+:root[data-motion='full'] .button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/*
+ * Animations turned off: everything lands at once. Spinners keep turning,
+ * since they tell that something is under way.
+ */
+:root[data-motion='reduced'] *:not(.spinner, .spinning),
+:root[data-motion='reduced'] *:not(.spinner, .spinning)::before,
+:root[data-motion='reduced'] *:not(.spinner, .spinning)::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

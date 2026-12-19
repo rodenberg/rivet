@@ -1,0 +1,800 @@
+/*
+ * Rivet design tokens, from Overdrive's "graphite" set.
+ *
+ * A quiet graphite window: one request and its response. A blue accent
+ * marks focus, selection and primary actions, so the window is not taken
+ * for Overdrive, Postman (orange) or Bruno (yellow). HTTP methods keep
+ * fixed colors that do not follow the accent.
+ *
+ * Custom themes override these properties on the root element.
+ */
+:root {
+  color-scheme: light dark;
+
+  --color-window: #e9eaec;
+  --color-background: #f6f7f8;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-field: #ffffff;
+  --color-border: #c9cdd4;
+  --color-border-strong: #8a909b;
+  --color-text: #2b2f36;
+  --color-text-strong: #111418;
+  --color-text-muted: #484e58;
+  --color-text-subtle: #5c6470;
+  --color-accent: #1f67c9;
+  --color-accent-strong: #1755a8;
+  --color-accent-soft: rgba(31, 103, 201, 0.12);
+  --color-on-accent: #ffffff;
+  --color-hover: rgba(20, 24, 30, 0.05);
+  --color-active: rgba(20, 24, 30, 0.09);
+  --color-selection: rgba(31, 103, 201, 0.16);
+  --color-backdrop: rgba(12, 14, 18, 0.35);
+  --color-terminal-background: #fbfbfc;
+
+  --color-danger: #b52d38;
+  --color-warning: #8c5400;
+  --color-success: #176d3c;
+  --color-info: #245fbf;
+
+  --color-status-idle: #5c6470;
+  --color-status-running: var(--color-info);
+  --color-status-waiting: var(--color-warning);
+  --color-status-completed: var(--color-success);
+  --color-status-failed: var(--color-danger);
+
+  --color-label-red: #e5484d;
+  --color-label-orange: #f76b15;
+  --color-label-yellow: #f5c400;
+  --color-label-green: #30a46c;
+  --color-label-blue: #3e63dd;
+  --color-label-purple: #8e4ec6;
+  --color-label-grey: #8b8d98;
+
+  --color-diff-addition: rgba(31, 138, 76, 0.12);
+  --color-diff-addition-strong: #176d3c;
+  --color-diff-deletion: rgba(201, 58, 69, 0.12);
+  --color-diff-deletion-strong: #b52d38;
+  --color-diff-hunk: rgba(47, 111, 214, 0.08);
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* The font size chosen in the settings, over the default one. */
+  --font-scale: 1;
+  --text-xs: calc(11px * var(--font-scale));
+  --text-sm: calc(12px * var(--font-scale));
+  --text-base: calc(13px * var(--font-scale));
+  --text-md: calc(14px * var(--font-scale));
+  --text-lg: calc(16px * var(--font-scale));
+  --text-xl: calc(20px * var(--font-scale));
+
+  --space-1: 2px;
+  --space-2: 4px;
+  /* Plugins read this step: on the 4px grid it now equals --space-4. */
+  --space-3: 8px;
+  --space-4: 8px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --shadow-raised: 0 1px 2px rgba(12, 14, 18, 0.06), 0 4px 16px rgba(12, 14, 18, 0.08);
+  --shadow-overlay: 0 12px 48px rgba(12, 14, 18, 0.22);
+
+  --title-bar-height: 52px;
+  --window-controls-inset: var(--space-6);
+  --sidebar-width: 264px;
+  --row-height: 30px;
+  --row-height-compact: 26px;
+  --status-bar-height: 32px;
+  --duration-fast: 120ms;
+
+  /* HTTP methods: fixed colors, the same in every theme accent. */
+  --method-get: #1f8a4c;
+  --method-post: #b06a00;
+  --method-put: #0f7f86;
+  --method-patch: #7a4cc4;
+  --method-delete: #c2323d;
+  --method-graphql: #c2407e;
+  --method-other: #6a707b;
+  --variable-resolved: rgba(31, 103, 201, 0.12);
+  --variable-resolved-text: #1f5fb8;
+  --variable-missing: rgba(194, 50, 61, 0.12);
+  --variable-missing-text: #b52d38;
+
+}
+
+/* A forced appearance also drives what the system draws: lists, check boxes
+ * and the text cursor. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-window: #0b0c0f;
+    --color-background: #16181d;
+    --color-surface: #1c1f25;
+    --color-surface-raised: #23272e;
+    --color-field: #15171b;
+    --color-border: #2e323b;
+    --color-border-strong: #454b57;
+    --color-text: #d3d6dc;
+    --color-text-strong: #f2f3f5;
+    --color-text-muted: #8b919c;
+    --color-text-subtle: #6e7582;
+    --color-accent: #62a8f5;
+    --color-accent-strong: #8cc0f8;
+    --color-accent-soft: rgba(98, 168, 245, 0.14);
+    --color-on-accent: #04172e;
+    --color-hover: rgba(255, 255, 255, 0.05);
+    --color-active: rgba(255, 255, 255, 0.09);
+    --color-selection: rgba(98, 168, 245, 0.18);
+    --color-backdrop: rgba(0, 0, 0, 0.5);
+    --color-terminal-background: #121418;
+
+    --color-danger: #f0626d;
+    --color-warning: #e5a23a;
+    --color-success: #4cc47f;
+    --color-info: #6b9ff0;
+    --method-get: #4cc47f;
+    --method-post: #e5a23a;
+    --method-put: #3fc1c9;
+    --method-patch: #b18cf2;
+    --method-delete: #f0626d;
+    --method-graphql: #ee6fae;
+    --method-other: #8b919c;
+    --variable-resolved: rgba(98, 168, 245, 0.16);
+    --variable-resolved-text: #8cc0f8;
+    --variable-missing: rgba(240, 98, 109, 0.16);
+    --variable-missing-text: #f28b93;
+    --color-status-idle: #6e7582;
+
+    --color-diff-addition: rgba(76, 196, 127, 0.13);
+    --color-diff-addition-strong: #4cc47f;
+    --color-diff-deletion: rgba(240, 98, 109, 0.13);
+    --color-diff-deletion-strong: #f0626d;
+    --color-diff-hunk: rgba(107, 159, 240, 0.1);
+
+    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-overlay: 0 12px 48px rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-window: #0b0c0f;
+  --color-background: #16181d;
+  --color-surface: #1c1f25;
+  --color-surface-raised: #23272e;
+  --color-field: #15171b;
+  --color-border: #2e323b;
+  --color-border-strong: #454b57;
+  --color-text: #d3d6dc;
+  --color-text-strong: #f2f3f5;
+  --color-text-muted: #8b919c;
+  --color-text-subtle: #6e7582;
+  --color-accent: #62a8f5;
+  --color-accent-strong: #8cc0f8;
+  --color-accent-soft: rgba(98, 168, 245, 0.14);
+  --color-on-accent: #04172e;
+  --color-hover: rgba(255, 255, 255, 0.05);
+  --color-active: rgba(255, 255, 255, 0.09);
+  --color-selection: rgba(98, 168, 245, 0.18);
+  --color-backdrop: rgba(0, 0, 0, 0.5);
+  --color-terminal-background: #121418;
+
+  --color-danger: #f0626d;
+  --color-warning: #e5a23a;
+  --color-success: #4cc47f;
+  --color-info: #6b9ff0;
+  --method-get: #4cc47f;
+  --method-post: #e5a23a;
+  --method-put: #3fc1c9;
+  --method-patch: #b18cf2;
+  --method-delete: #f0626d;
+  --method-graphql: #ee6fae;
+  --method-other: #8b919c;
+  --variable-resolved: rgba(98, 168, 245, 0.16);
+  --variable-resolved-text: #8cc0f8;
+  --variable-missing: rgba(240, 98, 109, 0.16);
+  --variable-missing-text: #f28b93;
+  --color-status-idle: #6e7582;
+
+  --color-diff-addition: rgba(76, 196, 127, 0.13);
+  --color-diff-addition-strong: #4cc47f;
+  --color-diff-deletion: rgba(240, 98, 109, 0.13);
+  --color-diff-deletion-strong: #f0626d;
+  --color-diff-hunk: rgba(107, 159, 240, 0.1);
+
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-overlay: 0 12px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* Phosphor icons, bundled with the application so they work offline. */
+@font-face {
+  font-family: 'Phosphor';
+  src: url('/fonts/Phosphor.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-window);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+/* Scrollbars stay out of sight everywhere; scrolling works as before. The
+   terminal draws its own, hidden too. */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+.xterm .xterm-scrollable-element > .scrollbar {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: var(--color-selection);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Buttons are native elements styled by class, so every feature shares one
+ * look without a wrapper component. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  height: 28px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+  font-size: var(--text-base);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button.primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.button.primary:hover:not(:disabled) {
+  background: var(--color-accent-strong);
+}
+
+.button.danger {
+  --danger-fill: var(--color-danger);
+  border-color: var(--danger-fill);
+  background: var(--danger-fill);
+  color: #ffffff;
+}
+
+.button.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger-fill) 88%, #000000);
+}
+
+/* Dark themes lighten their red to read as text; under white text, a button
+ * needs it darker. */
+:root[data-theme='dark'] .button.danger {
+  --danger-fill: color-mix(in srgb, var(--color-danger) 68%, #000000);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .button.danger {
+    --danger-fill: color-mix(in srgb, var(--color-danger) 68%, #000000);
+  }
+}
+
+.button.ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.button.small {
+  height: 24px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+/* The buttons of a dialog, projected in the footer of its frame. */
+[dialog-footer] {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+}
+
+/* An area files are held over, before they are dropped (class set by the
+ * desktop runtime). */
+.drop-area.file-drop-target-active {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field-label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.field-hint {
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+}
+
+.text-input,
+.text-area {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-field);
+  color: var(--color-text-strong);
+  font-size: var(--text-base);
+}
+
+/* Text fields and drop-down lists share a height side by side. The system's
+ * own list button is shorter and ignores it, so its arrow is drawn here. */
+input.text-input,
+select.text-input {
+  height: 32px;
+}
+
+select.text-input {
+  padding-block: 0;
+  padding-right: 28px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%238b8d98' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+
+.text-area {
+  min-height: 96px;
+  resize: vertical;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+.text-input:focus,
+.text-area:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+/* The matches of the search of a chat, drawn over its messages. */
+::highlight(chat-search-match) {
+  background-color: color-mix(in srgb, var(--color-warning) 30%, transparent);
+}
+
+::highlight(chat-search-current) {
+  background-color: var(--color-warning);
+  color: var(--color-background);
+}
+
+.monospace {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* A checkbox drawn as a switch, for settings that apply at once. */
+.switch {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 18px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--color-border-strong);
+  cursor: pointer;
+  appearance: none;
+  transition: background var(--duration-fast);
+}
+
+.switch::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  content: '';
+  transition: transform var(--duration-fast);
+}
+
+.switch:checked {
+  background: var(--color-accent);
+}
+
+.switch:checked::after {
+  transform: translateX(12px);
+}
+
+.switch:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* Terminals, code and diffs read left to right whatever the language. */
+app-terminal-view,
+app-code-editor,
+app-diff-hunk {
+  direction: ltr;
+}
+
+/* Low power: the interface holds still while agents work through the night;
+   only the steam of the cup rises, slowly. */
+.low-power :not(.steam),
+.low-power :not(.steam)::before,
+.low-power :not(.steam)::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Forms of the connection editor and the quick connect bar: two columns,
+ * a message under a field with a problem. */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+}
+
+.form-grid > .wide {
+  grid-column: 1 / -1;
+}
+
+.field-error {
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+}
+
+.text-input.invalid {
+  border-color: var(--color-danger);
+}
+
+.text-input.monospace,
+.monospace.text-input {
+  font-family: var(--font-mono);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  color: var(--color-text);
+  font-size: var(--text-base);
+}
+
+/* --- Rivet screens --------------------------------------------------- */
+
+/* A screen of the main area: a scrolling column of panels. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: 100%;
+  min-height: 0;
+  padding: var(--space-5) var(--space-6) var(--space-6) 0;
+  overflow: auto;
+}
+
+/* A surface with a border, the cards of the mockups. */
+.panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panel-title {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel-header .spacer,
+.spacer {
+  flex: 1;
+}
+
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--color-accent);
+}
+
+/* A small rounded label: a state, a count or a tag. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 22px;
+  padding: 0 var(--space-4);
+  border-radius: 999px;
+  background: var(--color-active);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.chip.success {
+  background: color-mix(in srgb, var(--color-success) 16%, transparent);
+  color: var(--color-success);
+}
+.chip.danger {
+  background: color-mix(in srgb, var(--color-danger) 16%, transparent);
+  color: var(--color-danger);
+}
+.chip.warning {
+  background: color-mix(in srgb, var(--color-warning) 16%, transparent);
+  color: var(--color-warning);
+}
+.chip.info {
+  background: color-mix(in srgb, var(--color-info) 16%, transparent);
+  color: var(--color-info);
+}
+.chip.accent {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.chip .dot,
+.state-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+/* The state colors of plan 7.1. */
+[data-tone='idle'] {
+  --tone: var(--color-status-idle);
+}
+[data-tone='starting'] {
+  --tone: var(--color-info);
+}
+[data-tone='running'] {
+  --tone: var(--color-success);
+}
+[data-tone='recording'] {
+  --tone: var(--color-recording);
+}
+[data-tone='paused'] {
+  --tone: var(--color-warning);
+}
+[data-tone='blocked'] {
+  --tone: var(--color-warning);
+}
+[data-tone='failed'] {
+  --tone: var(--color-danger);
+}
+
+.state-dot[data-tone] {
+  background: var(--tone);
+}
+
+.chip[data-tone] {
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: var(--tone);
+}
+
+/* Counters under a card title: a big number and its label. */
+.counters {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.counter strong {
+  display: block;
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter span {
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-4) var(--space-5);
+  white-space: nowrap;
+  border-top: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  cursor: default;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40px;
+}
+
+.table tbody tr:hover {
+  background: var(--color-hover);
+}
+
+.table tbody tr.selected {
+  background: var(--color-selection);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rendered Markdown of digests and summaries. */
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  margin: var(--space-6) 0 var(--space-3);
+  color: var(--color-text-strong);
+  font-weight: 600;
+}
+
+.markdown h1 {
+  font-size: var(--text-xl);
+}
+.markdown h2 {
+  font-size: var(--text-lg);
+}
+.markdown h3 {
+  font-size: var(--text-md);
+}
+.markdown > :first-child {
+  margin-top: 0;
+}
+.markdown p {
+  margin: 0 0 var(--space-4);
+  line-height: 1.55;
+}
+.markdown ul {
+  margin: 0 0 var(--space-4);
+  padding-left: 20px;
+}
+.markdown li {
+  margin: var(--space-2) 0;
+  line-height: 1.5;
+}
+.markdown li.task {
+  list-style: none;
+  margin-left: -20px;
+}
+.markdown li.task input {
+  margin-right: var(--space-3);
+}
+.markdown code {
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--color-active);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}

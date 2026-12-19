@@ -1,0 +1,43 @@
+# Uploaded from Bruno 4.4
+info:
+  name: Upload avatar
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: https://api.example.test/users/:id/avatar?draft=true
+  params:
+    - name: draft
+      value: "true"
+      type: query
+    - name: id
+      value: "42"
+      type: path
+      description: The user
+  headers:
+    - name: X-Trace
+      value: "1.0"
+  body:
+    type: multipart-form
+    data:
+      - name: title
+        value: Profile picture
+        type: text
+      - name: file
+        value: ./avatar.png
+        type: file
+        contentType: image/png
+      - name: extras
+        type: file
+        value:
+          - ./one.png
+          - ./two.png
+  auth:
+    type: basic
+    username: ada
+    password: "{{password}}"
+
+settings:
+  encodeUrl: false
+  timeout: 30000

@@ -1,0 +1,75 @@
+/* A page over the window, under the title bar and its window controls. */
+:host {
+  position: fixed;
+  inset: var(--title-bar-height) 0 0;
+  z-index: 100;
+  display: flex;
+  animation: appear var(--duration-fast) ease-out;
+}
+
+.page {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 0;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+
+main {
+  min-width: 0;
+  overflow-y: auto;
+}
+
+/* Reading width for forms; editors take more room. */
+.column {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-7);
+}
+
+.column.wide {
+  max-width: 1100px;
+}
+
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-7);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-strong);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+header p {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* On a narrow window, the sections become a row of tabs. */
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .column {
+    padding: var(--space-6) var(--space-5);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

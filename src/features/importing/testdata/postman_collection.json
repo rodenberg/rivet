@@ -1,0 +1,139 @@
+{
+  "info": {
+    "_postman_id": "0f7c6a52-2b0e-4d2c-9b7e-1f9f4f0f6a11",
+    "name": "Shop API",
+    "description": "Orders and users of the shop.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": { "type": "text/javascript", "exec": ["pm.environment.set(\"startedAt\", Date.now());"] }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "https://shop.example.test" },
+    { "key": "unused", "value": "x", "disabled": true }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "description": "Everything about users.",
+      "auth": { "type": "noauth" },
+      "variable": [{ "key": "page", "value": "1" }],
+      "event": [
+        { "listen": "test", "script": { "exec": ["pm.test(\"is fast\", function () {", "  pm.expect(pm.response.responseTime).to.be.below(500);", "});"] } }
+      ],
+      "item": [
+        {
+          "name": "List users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "const users = pm.response.json();",
+                  "pm.visualizer.set(template, users);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-Debug", "value": "1", "disabled": true }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users?page={{page}}&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "page", "value": "{{page}}" },
+                { "key": "limit", "value": "10", "disabled": true }
+              ]
+            }
+          },
+          "response": [{ "name": "Example", "code": 200, "body": "[]" }]
+        },
+        {
+          "name": "Get user",
+          "request": {
+            "method": "get",
+            "url": {
+              "raw": "{{baseUrl}}/users/:id",
+              "variable": [{ "key": "id", "value": "42", "description": "The user" }]
+            },
+            "description": "Reads one user."
+          }
+        },
+        {
+          "name": "Create user",
+          "event": [
+            { "listen": "prerequest", "script": { "exec": "const body = pm.variables.replaceIn('{{name}}');" } }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "admin" },
+                { "key": "password", "value": "{{password}}" }
+              ]
+            },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"name\": \"Ron\"}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/users"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Upload avatar",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "caption", "value": "Me", "type": "text" },
+            { "key": "image", "type": "file", "src": "/tmp/avatar.png", "contentType": "image/png" }
+          ]
+        },
+        "url": "{{baseUrl}}/avatars"
+      }
+    },
+    {
+      "name": "Sign in",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "user", "value": "ron" },
+            { "key": "remember", "value": "true", "disabled": true }
+          ]
+        },
+        "url": "{{baseUrl}}/sign-in"
+      }
+    },
+    {
+      "name": "Search",
+      "request": {
+        "method": "POST",
+        "body": { "mode": "graphql", "graphql": { "query": "{ products { id } }", "variables": "{}" } },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "Health",
+      "request": "{{baseUrl}}/health"
+    }
+  ]
+}

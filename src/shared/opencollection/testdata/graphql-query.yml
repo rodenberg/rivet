@@ -1,0 +1,20 @@
+info:
+  name: List orders
+  type: graphql
+  seq: 1
+
+graphql:
+  url: "{{baseUrl}}/graphql"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    query: |-
+      query Orders($first: Int) {
+        orders(first: $first) { id }
+      }
+    variables: |-
+      {"first": 10}
+  auth:
+    type: bearer
+    token: "{{token}}"

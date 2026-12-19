@@ -1,0 +1,114 @@
+:host {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 460px) 1fr;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--title-bar-height);
+  padding: 0 var(--space-5) 0 var(--window-controls-inset);
+  background: var(--color-window);
+  --wails-draggable: drag;
+}
+
+/* The window buttons of Windows sit flush with the top right corner. */
+:host(.with-window-controls) {
+  grid-template-columns: 1fr minmax(260px, 460px) 1fr auto;
+  padding-right: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-strong);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.brand-mark {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.palette-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 var(--space-4) 0 var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  --wails-draggable: no-drag;
+}
+
+.palette-entry:hover {
+  border-color: var(--color-border-strong);
+}
+
+/* Only as wide as its buttons: the free space next to them drags the window. */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: var(--space-2);
+  --wails-draggable: no-drag;
+}
+
+/* The sidebar icon, mirrored: the side panel opens on the right. */
+.side-panel-toggle {
+  display: inline-flex;
+  transform: scaleX(-1);
+}
+
+.with-badge {
+  position: relative;
+  display: inline-flex;
+}
+
+.badge {
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.badge.failed {
+  background: var(--color-danger);
+}
+
+.inspector-toggle {
+  transform: scaleX(-1);
+}
+
+.badge:not(.failed) {
+  background: var(--color-accent);
+}
+
+.actions {
+  align-items: center;
+}
+
+.red-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-danger);
+  pointer-events: none;
+}

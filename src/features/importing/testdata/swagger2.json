@@ -1,0 +1,58 @@
+{
+  "swagger": "2.0",
+  "info": { "title": "Pet Store", "version": "1.0" },
+  "host": "pets.example.test",
+  "basePath": "/api/",
+  "schemes": ["http", "https"],
+  "securityDefinitions": {
+    "basicAuth": { "type": "basic" },
+    "oauth": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://pets.example.test/authorize",
+      "tokenUrl": "https://pets.example.test/token",
+      "scopes": { "read": "Read pets" }
+    }
+  },
+  "security": [{ "basicAuth": [] }],
+  "paths": {
+    "/pets": {
+      "get": {
+        "summary": "List pets",
+        "parameters": [{ "name": "kind", "in": "query", "type": "string", "required": true, "default": "cat" }],
+        "responses": { "200": { "description": "Pets" } }
+      },
+      "post": {
+        "summary": "Add a pet",
+        "parameters": [{ "name": "pet", "in": "body", "schema": { "$ref": "#/definitions/Pet" } }],
+        "responses": { "201": { "description": "Added" } }
+      }
+    },
+    "/pets/{petId}/photo": {
+      "put": {
+        "summary": "Upload a photo",
+        "security": [{ "oauth": ["read"] }],
+        "consumes": ["multipart/form-data"],
+        "parameters": [
+          { "name": "petId", "in": "path", "required": true, "type": "integer" },
+          { "name": "caption", "in": "formData", "type": "string", "example": "Sleeping" },
+          { "name": "file", "in": "formData", "type": "file" }
+        ],
+        "responses": { "200": { "description": "Uploaded" } }
+      }
+    },
+    "/status": {
+      "get": { "operationId": "status", "responses": { "200": { "description": "Up" } } }
+    }
+  },
+  "definitions": {
+    "Pet": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "example": "Rex" },
+        "age": { "type": "integer" },
+        "vaccinated": { "type": "boolean" }
+      }
+    }
+  }
+}

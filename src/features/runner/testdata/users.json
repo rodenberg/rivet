@@ -1,0 +1,5 @@
+[
+  { "user": "ron", "age": 40 },
+  { "user": "ana", "admin": true },
+  { "user": "bo", "tags": ["a", "b"] }
+]

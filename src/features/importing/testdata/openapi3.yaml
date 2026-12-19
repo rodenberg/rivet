@@ -1,0 +1,128 @@
+openapi: 3.0.3
+info:
+  title: Orders API
+  description: Places and tracks orders.
+servers:
+  - url: https://{region}.orders.example.test/v1/
+    description: Production
+    variables:
+      region:
+        default: eu
+  - url: http://localhost:8080
+security:
+  - bearerAuth: []
+tags:
+  - name: orders
+    description: Order operations
+paths:
+  /orders:
+    get:
+      tags: [orders]
+      summary: List orders
+      parameters:
+        - name: status
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [open, closed]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - $ref: '#/components/parameters/RequestIdentifier'
+      responses:
+        "200":
+          description: The orders
+    post:
+      tags: [orders]
+      operationId: createOrder
+      description: Creates an order.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
+      responses:
+        "201":
+          description: Created
+  /orders/{orderId}:
+    parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [orders]
+      summary: Get an order
+      security:
+        - apiKeyAuth: []
+      responses:
+        "200":
+          description: The order
+  /health:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        "200":
+          description: Up
+  /sessions:
+    post:
+      summary: Sign in
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: ron
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Signed in
+components:
+  parameters:
+    RequestIdentifier:
+      name: X-Request-ID
+      in: header
+      required: true
+      schema:
+        type: string
+        example: abc-123
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    apiKeyAuth:
+      type: apiKey
+      in: query
+      name: api_key
+  schemas:
+    Order:
+      type: object
+      properties:
+        identifier:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+        placedAt:
+          type: string
+          format: date-time
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/Line'
+    Line:
+      type: object
+      properties:
+        product:
+          type: string
+          example: book

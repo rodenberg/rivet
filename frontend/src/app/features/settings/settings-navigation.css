@@ -1,0 +1,196 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+button.back {
+  align-self: flex-start;
+  margin-bottom: calc(-1 * var(--space-3));
+  color: var(--color-text-strong);
+  font-weight: 500;
+}
+
+h1 {
+  margin: 0 var(--space-4);
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.group-label {
+  margin: 0 var(--space-4) var(--space-2);
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 32px;
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  text-align: left;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--color-hover);
+  color: var(--color-text-strong);
+}
+
+button[aria-current='page'] {
+  background: var(--color-selection);
+  color: var(--color-text-strong);
+  font-weight: 500;
+}
+
+button[aria-current='page'] app-icon {
+  color: var(--color-accent);
+}
+
+.name {
+  flex: 1;
+}
+
+.count {
+  min-width: 18px;
+  padding: 0 var(--space-3);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-success) 16%, transparent);
+  color: var(--color-success);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  text-align: center;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.search > app-icon {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  height: 32px;
+  padding: 0 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-field);
+  color: var(--color-text-strong);
+  font: inherit;
+  outline: none;
+}
+
+.search input:focus {
+  border-color: var(--color-accent);
+}
+
+.search .clear {
+  position: absolute;
+  inset-inline-end: 3px;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.result {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.result app-icon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.result.active {
+  background: var(--color-hover);
+}
+
+.result-label {
+  display: block;
+  color: var(--color-text-strong);
+}
+
+.result-section {
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+}
+
+.empty {
+  margin: 0 var(--space-4);
+  color: var(--color-text-subtle);
+}
+
+/* On a narrow window, the sections become a row of tabs. */
+@media (max-width: 760px) {
+  :host {
+    flex-direction: row;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  h1,
+  .group-label {
+    display: none;
+  }
+
+  .group {
+    flex-direction: row;
+  }
+
+  button {
+    flex: none;
+  }
+
+  .search {
+    flex: 0 0 200px;
+    margin: 0;
+  }
+
+  .results {
+    flex-direction: row;
+  }
+
+  .result {
+    white-space: nowrap;
+  }
+}

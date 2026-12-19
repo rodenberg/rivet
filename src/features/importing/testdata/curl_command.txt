@@ -1,0 +1,5 @@
+curl -X POST 'https://api.example.test/v1/orders?expand=lines' \
+  -H 'Content-Type: application/json' \
+  -H "Authorization: Bearer $API_TOKEN" \
+  --data-raw '{"product": "book", "quantity": 2}' \
+  --compressed

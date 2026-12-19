@@ -1,0 +1,9 @@
+name: Staging
+extends: Base
+variables:
+  - name: baseUrl
+    value: https://staging.api.example.com
+  - name: clientId
+    value: orders-staging-client
+  - name: clientSecret
+    secret: true

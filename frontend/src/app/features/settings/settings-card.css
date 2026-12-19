@@ -1,0 +1,58 @@
+/* Settings are grouped in cards of rows: a label on the left, its control
+ * on the right, a hairline between rows. */
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.card-title {
+  margin: 0 0 var(--space-4) var(--space-2);
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: 52px;
+  padding: var(--space-5) var(--space-6);
+}
+
+.row + .row {
+  border-top: 1px solid var(--color-border);
+}
+
+.row-text {
+  display: flex;
+  /* The text gives way to its control: a long hint wraps rather than push
+     a switch under it, which only goes below when the row gets narrow. */
+  flex: 1 1 16rem;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.row-label {
+  color: var(--color-text-strong);
+  font-weight: 500;
+}
+
+.row-hint {
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+}
+
+/* A row whose control needs the whole width goes under its label. */
+.row.stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.row.stacked > .row-text {
+  flex: none;
+}

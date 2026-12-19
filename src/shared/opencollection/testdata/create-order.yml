@@ -1,0 +1,58 @@
+info:
+  name: Create order
+  type: http
+  seq: 2
+  tags:
+    - smoke
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/orders"
+  headers:
+    - name: X-Request-Id
+      value: "{{$randomUUID}}"
+    - name: X-Debug
+      value: "1"
+      disabled: true
+  body:
+    type: json
+    data: |-
+      {
+        "customerId": "{{customerId}}",
+        "reference": "PO-{{$randomInt}}",
+        "currency": "USD"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: currency
+      value: USD
+  scripts:
+    - type: before-request
+      code: |-
+        req.setHeader("X-Sent-At", new Date().toISOString());
+    - type: after-response
+      code: |-
+        bru.setVar("orderId", res.getBody().id);
+    - type: tests
+      code: |-
+        test("returns the new order", function () {
+          expect(res.getStatus()).to.equal(201);
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body.id
+      operator: matches
+      value: ^ord_
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Creates an order and stores its id in `orderId`.

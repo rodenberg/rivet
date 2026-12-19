@@ -1,0 +1,136 @@
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-7);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  color: var(--color-text-muted);
+}
+.drop.compact {
+  flex-direction: row;
+  padding: var(--space-4) var(--space-5);
+}
+.drop strong {
+  color: var(--color-text-strong);
+}
+.drop.compact strong {
+  flex: 1;
+  font-weight: 500;
+}
+.choose {
+  display: flex;
+  gap: var(--space-3);
+}
+.drop:not(.compact) .choose {
+  margin-top: var(--space-3);
+}
+.body.file-drop-target-active .drop {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.entries {
+  display: flex;
+  flex-direction: column;
+  max-height: 260px;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  list-style: none;
+  overflow: auto;
+}
+.entries li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+}
+.entries li + li {
+  border-top: 1px solid var(--color-border);
+}
+.entries li > app-icon {
+  margin-top: 2px;
+  color: var(--color-accent);
+}
+.entries li > div {
+  flex: 1;
+  min-width: 0;
+}
+.entries strong {
+  color: var(--color-text-strong);
+}
+.entries p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.field {
+  margin-top: var(--space-5);
+}
+.text-area {
+  min-height: 110px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+.detection {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-success) 10%, transparent);
+  color: var(--color-success);
+  font-size: var(--text-sm);
+}
+.detection.error {
+  align-items: center;
+  background: color-mix(in srgb, var(--color-danger) 10%, transparent);
+  color: var(--color-danger);
+}
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-warning) !important;
+}
+.target {
+  margin-top: var(--space-5);
+}
+.target .wide {
+  grid-column: 1 / -1;
+}
+.folder {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.folder .monospace {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+.report {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  text-align: center;
+}
+.report app-icon {
+  color: var(--color-success);
+}
+.report p {
+  margin: 0;
+}
