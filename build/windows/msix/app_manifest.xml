@@ -8,15 +8,15 @@
   IgnorableNamespaces="uap3">
   
   <Identity 
-    Name="app.shuttle.Shuttle"
-    Publisher="CN=Shuttle"
+    Name="app.rivet.desktop"
+    Publisher="CN=Rivet"
     Version="0.1.0.0"
     ProcessorArchitecture="arm64" />
   
   <Properties>
-    <DisplayName>shuttle</DisplayName>
-    <PublisherDisplayName>Shuttle</PublisherDisplayName>
-    <Description>A simple file transfer client for SFTP, FTP and S3</Description>
+    <DisplayName>Rivet</DisplayName>
+    <PublisherDisplayName>Rivet</PublisherDisplayName>
+    <Description>A local, file-based API client</Description>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
   
@@ -29,10 +29,10 @@
   </Resources>
   
   <Applications>
-    <Application Id="app.shuttle.Shuttle" Executable="shuttle" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="app.rivet.desktop" Executable="Rivet" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="shuttle"
-        Description="A simple file transfer client for SFTP, FTP and S3"
+        DisplayName="Rivet"
+        Description="A local, file-based API client"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
@@ -41,7 +41,7 @@
       </uap:VisualElements>
       
       <Extensions>
-        <desktop:Extension Category="windows.fullTrustProcess" Executable="shuttle" />
+        <desktop:Extension Category="windows.fullTrustProcess" Executable="Rivet" />
         
         
       </Extensions>

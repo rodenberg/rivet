@@ -170,6 +170,18 @@ cd rivet
 
 The packaging task signs the app ad hoc (no Apple Developer account involved). It is not notarized, so macOS may ask you to confirm the first launch of a build you made yourself.
 
+### Build for Windows
+
+You can build the Windows version from the Mac, no Windows machine needed:
+
+```bash
+./build-windows.sh                # bin/Rivet.exe and bin/Rivet-windows-amd64.zip
+./build-windows.sh --arm64        # the same for Windows on Arm
+./build-windows.sh --installer    # also builds the installer (needs makensis: brew install makensis)
+```
+
+On Windows itself, install Go, Node and `wails3`, then run `wails3 task windows:build` (or `wails3 task windows:package` for the installer). The app needs the Microsoft WebView2 runtime, which Windows 11 includes; the installer downloads it for Windows 10 if it is missing.
+
 ### Other commands
 
 ```bash
