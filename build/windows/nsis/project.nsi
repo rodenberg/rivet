@@ -19,9 +19,9 @@ Unicode true
 ####
 ## The following information is taken from the wails_tools.nsh file, but they can be overwritten here.
 ####
-## !define INFO_PROJECTNAME    "my-project" # Default "shuttle"
-## !define INFO_COMPANYNAME    "My Company" # Default "Shuttle"
-## !define INFO_PRODUCTNAME    "My Product Name" # Default "shuttle"
+## !define INFO_PROJECTNAME    "my-project" # Default "Rivet"
+## !define INFO_COMPANYNAME    "My Company" # Default "Rivet"
+## !define INFO_PRODUCTNAME    "My Product Name" # Default "Rivet"
 ## !define INFO_PRODUCTVERSION "1.0.0"     # Default "0.1.0"
 ## !define INFO_COPYRIGHT      "(c) Now, My Company" # Default "© 2026, My Company"
 ###
@@ -31,14 +31,14 @@ Unicode true
 ## !define REQUEST_EXECUTION_LEVEL "admin"            # Default "admin"  see also https://nsis.sourceforge.io/Docs/Chapter4.html
 ## !define WAILS_INSTALL_SCOPE     "user"             # Default "machine" - set to "user" for per-user install ($LOCALAPPDATA) without UAC prompt
 ####
-## shuttle installs per user, in %LOCALAPPDATA%\Programs, without a UAC
+## Rivet installs per user, in %LOCALAPPDATA%\Programs, without a UAC
 ## prompt: the in-app updater can then replace the executable on its own.
 ####
 !ifndef WAILS_INSTALL_SCOPE
     !define WAILS_INSTALL_SCOPE "user"
 !endif
 !ifndef INFO_COPYRIGHT
-    !define INFO_COPYRIGHT "(c) 2026, Shuttle"
+    !define INFO_COPYRIGHT "(c) 2026, Rivet"
 !endif
 ####
 ## Include the wails tools
@@ -66,7 +66,7 @@ ManifestDPIAware true
 # !define MUI_WELCOMEFINISHPAGE_BITMAP "resources\leftimage.bmp" #Include this to add a bitmap on the left side of the Welcome Page. Must be a size of 164x314
 !define MUI_FINISHPAGE_NOAUTOCLOSE # Wait on the INSTFILES page so the user can take a look into the details of the installation steps
 !define MUI_ABORTWARNING # This will warn the user if they exit from the installer.
-!define MUI_FINISHPAGE_RUN "$INSTDIR\${PRODUCT_EXECUTABLE}" # Offers to open shuttle at the end.
+!define MUI_FINISHPAGE_RUN "$INSTDIR\${PRODUCT_EXECUTABLE}" # Offers to open Rivet at the end.
 !define MUI_FINISHPAGE_RUN_TEXT "Open ${INFO_PRODUCTNAME}"
 
 !insertmacro MUI_PAGE_WELCOME # Welcome to the installer page.
@@ -95,7 +95,7 @@ ShowInstDetails show # This will always show the installation details.
 # Replacing a running copy would fail on the locked executable, and closing it
 # would cut the agent sessions it runs: the user closes it when they are done.
 # A silent install gives up instead of asking.
-!macro shuttle.waitUntilClosed
+!macro Rivet.waitUntilClosed
     retry:
     nsExec::ExecToStack 'cmd /c tasklist /FI "IMAGENAME eq ${PRODUCT_EXECUTABLE}" /NH | find /I "${PRODUCT_EXECUTABLE}"'
     Pop $0
@@ -108,11 +108,11 @@ ShowInstDetails show # This will always show the installation details.
 
 Function .onInit
    !insertmacro wails.checkArchitecture
-   !insertmacro shuttle.waitUntilClosed
+   !insertmacro Rivet.waitUntilClosed
 FunctionEnd
 
 Function un.onInit
-   !insertmacro shuttle.waitUntilClosed
+   !insertmacro Rivet.waitUntilClosed
 FunctionEnd
 
 Section

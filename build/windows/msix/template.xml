@@ -8,27 +8,27 @@
         AllowPromptForPassword="false">
     </Settings>
     <Installer
-        Path="shuttle"
+        Path="Rivet"
         Arguments=""
-        InstallLocation="C:\Program Files\Shuttle\shuttle">
+        InstallLocation="C:\Program Files\Rivet\Rivet">
     </Installer>
     <PackageInformation
-        PackageName="shuttle"
-        PackageDisplayName="shuttle"
-        PublisherName="CN=Shuttle"
-        PublisherDisplayName="Shuttle"
+        PackageName="Rivet"
+        PackageDisplayName="Rivet"
+        PublisherName="CN=Rivet"
+        PublisherDisplayName="Rivet"
         Version="0.1.0.0"
-        PackageDescription="A simple file transfer client for SFTP, FTP and S3">
+        PackageDescription="A local, file-based API client">
         <Capabilities>
             <Capability Name="runFullTrust" />
             
         </Capabilities>
         <Applications>
             <Application
-                Id="app.shuttle.Shuttle"
-                Description="A simple file transfer client for SFTP, FTP and S3"
-                DisplayName="shuttle"
-                ExecutableName="shuttle"
+                Id="app.rivet.desktop"
+                Description="A local, file-based API client"
+                DisplayName="Rivet"
+                ExecutableName="Rivet"
                 EntryPoint="Windows.FullTrustApplication">
                 
             </Application>
@@ -41,13 +41,13 @@
         </Dependencies>
         <Properties>
             <Framework>false</Framework>
-            <DisplayName>shuttle</DisplayName>
-            <PublisherDisplayName>Shuttle</PublisherDisplayName>
-            <Description>A simple file transfer client for SFTP, FTP and S3</Description>
+            <DisplayName>Rivet</DisplayName>
+            <PublisherDisplayName>Rivet</PublisherDisplayName>
+            <Description>A local, file-based API client</Description>
             <Logo>Assets\AppIcon.png</Logo>
         </Properties>
     </PackageInformation>
-    <SaveLocation PackagePath="shuttle.msix" />
+    <SaveLocation PackagePath="Rivet.msix" />
     <PackageIntegrity>
         <CertificatePath></CertificatePath>
     </PackageIntegrity>

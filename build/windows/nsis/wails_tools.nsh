@@ -5,19 +5,19 @@
 !include "FileFunc.nsh"
 
 !ifndef INFO_PROJECTNAME
-    !define INFO_PROJECTNAME "shuttle"
+    !define INFO_PROJECTNAME "Rivet"
 !endif
 !ifndef INFO_COMPANYNAME
-    !define INFO_COMPANYNAME "Shuttle"
+    !define INFO_COMPANYNAME "Rivet"
 !endif
 !ifndef INFO_PRODUCTNAME
-    !define INFO_PRODUCTNAME "shuttle"
+    !define INFO_PRODUCTNAME "Rivet"
 !endif
 !ifndef INFO_PRODUCTVERSION
     !define INFO_PRODUCTVERSION "0.1.0"
 !endif
 !ifndef INFO_COPYRIGHT
-    !define INFO_COPYRIGHT "(c) 2026, Shuttle"
+    !define INFO_COPYRIGHT "(c) 2026, Rivet"
 !endif
 !ifndef PRODUCT_EXECUTABLE
     !define PRODUCT_EXECUTABLE "${INFO_PROJECTNAME}.exe"

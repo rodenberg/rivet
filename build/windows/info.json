@@ -7,11 +7,11 @@
 		"0409": {
 			"FileVersion": "0.1.0",
 			"ProductVersion": "0.1.0",
-			"CompanyName": "Shuttle",
-			"FileDescription": "A simple file transfer client for SFTP, FTP and S3",
-			"LegalCopyright": "(c) 2026, Shuttle",
-			"ProductName": "shuttle",
-			"Comments": "SFTP, FTP and S3 transfers"
+			"CompanyName": "Rivet",
+			"FileDescription": "A local, file-based API client",
+			"LegalCopyright": "(c) 2026, Rivet",
+			"ProductName": "Rivet",
+			"Comments": "Collections are plain files; no account, no sync"
 		}
 	}
 }
